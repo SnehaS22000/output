@@ -1,0 +1,75 @@
+.page-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.content {
+    flex: 1;
+    padding: 24px;
+    background: rgb(247, 242, 242);
+}
+
+.search-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: flex-end;
+}
+
+table {
+    width: 100%;
+    margin-top: 28px;
+    border-collapse: collapse;
+    background-color: #fff;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 12px;
+}
+
+.btn-search {
+    background-color: rgb(90, 154, 231) !important;
+    color: white !important;
+}
+
+.btn-clear {
+    background-color: transparent;
+    padding: 10px 20px;
+    border: none;
+    color: rgb(90, 154, 231);
+}
+
+.mat-mdc-form-field {
+    margin: 20px
+}
+
+.sidebar {
+    width: 50px;
+    min-height: 100vh;
+    background: rgb(90, 154, 231);
+    border-right: 1px solid #e0e0e0;
+}
+
+.mdc-list-item--with-leading-icon .mdc-list-item__start {
+    color: white;
+}
+
+a[mat-list-item] {
+    height: 80px;
+}
+
+.action-icon {
+    cursor: pointer;
+    color: rgb(90, 154, 231);
+}
+
+.action-icon:hover {
+    color: rgb(11, 54, 105);;
+}

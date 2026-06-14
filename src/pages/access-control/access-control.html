@@ -1,0 +1,139 @@
+<div class="page-container">
+    
+    <div class="sidebar">
+        <mat-nav-list>
+            <a mat-list-item>
+                <mat-icon matListItemIcon>dashboard</mat-icon>
+                <span matListItemTitle>Dashboard</span>
+            </a>
+            <a mat-list-item>
+                <mat-icon matListItemIcon>admin_panel_settings</mat-icon>
+                <span matListItemTitle>Admin</span>
+            </a>
+            <a mat-list-item>
+                <mat-icon matListItemIcon>lock_person</mat-icon>
+                <span matListItemTitle>Access Control</span>
+            </a>
+            <a mat-list-item>
+                <mat-icon matListItemIcon>manage_account</mat-icon>
+                <span matListItemTitle>User Management</span>
+            </a>
+        </mat-nav-list>
+    </div>
+
+    <div class="content">
+        <div class="breadcrumb">
+            Home > Admin > Access Control
+        </div>
+        <h2> Maintain Role Level Access Control</h2>
+        <mat-divider></mat-divider>
+
+
+        <div class="search-card">
+            <form [formGroup]="accessSearchForm">
+                <div class="row w-100">
+                    <div class="col-sm-4">
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>Role</mat-label>
+                            <input matInput placeholder="Role" formControlName="role" />
+                            <button mat-icon-button matSuffix>
+                                <mat-icon>search</mat-icon>
+                            </button>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-sm-4">
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>Access Control Type</mat-label>
+                            <mat-select placeholder="Access Control Type" formControlName="accessControlType">
+                                <mat-option value="Field Level">Field Level</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-sm-4">
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>Case Category</mat-label>
+                            <mat-select multiple placeholder="Case Category" formControlName="caseCategory">
+                                <mat-option>NRI</mat-option>
+                                <mat-option>Corporate</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-sm-4">
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>Case SubCategory</mat-label>
+                            <mat-select multiple placeholder="Case SubCategory" formControlName="caseSubCategory">
+                                <mat-option>Stop Check</mat-option>
+                                <mat-option>Address Update</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </form>
+            <div class="action-buttons">
+                <button mat-button>
+                    Clear
+                </button>
+                <button mat-raised-button class="btn-search">
+                    search
+                </button>
+            </div>
+        </div>
+
+        <h3 class="mt-4">Access Control</h3>
+        <mat-divider></mat-divider>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>
+                        Case Category
+                    </th>
+                    <th>
+                        Case Sub-Category
+                    </th>
+                    <th>
+                        Field Name
+                    </th>
+                    <th>
+                        Access Type
+                    </th>
+                    <th>
+                        Making Preview
+                    </th>
+
+                    <th>
+                        Actions
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of acessControls">
+                    <td>
+                        {{item.category}}
+                    </td>
+                    <td>
+                        {{item.subCategoryName}}
+                    </td>
+                    <td>
+                        {{item.fieldName}}
+                    </td>
+                    <td>
+                        {{item.masking}}
+                    </td>
+                    <td>
+                        {{item.accessType}}
+                    </td>
+                    <td>
+                        <mat-icon class=" action-icon me-2">
+                            visibility
+                        </mat-icon>
+                        <mat-icon class="action-icon">
+                            edit
+                        </mat-icon>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+</div>
